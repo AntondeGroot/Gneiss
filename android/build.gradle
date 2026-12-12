@@ -3,15 +3,15 @@
 buildscript {
     // Matches the version the Capacitor plugins already build against, so the
     // app module and its dependencies do not pull two Kotlin toolchains.
-    ext.kotlin_version = '2.2.20'
+    ext.kotlin_version = '2.5.0'
 
     repositories {
         google()
         mavenCentral()
     }
     dependencies {
-        classpath 'com.android.tools.build:gradle:8.13.0'
-        classpath 'com.google.gms:google-services:4.4.4'
+        classpath 'com.android.tools.build:gradle:8.13.2'
+        classpath 'com.google.gms:google-services:4.6.0'
         classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
 
         // NOTE: Do not place your application dependencies here; they belong
