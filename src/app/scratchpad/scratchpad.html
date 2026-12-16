@@ -1,0 +1,27 @@
+@if (frozen()) {
+  <!-- Only what was written: an empty pad has nothing to compare. -->
+  @if (text().trim()) {
+    <section class="working" aria-label="Your working">
+      <span class="label">Your working</span>
+      <p>{{ text() }}</p>
+    </section>
+  }
+} @else if (open()) {
+  <div class="pad">
+    <div class="head">
+      <label class="label" for="gn-notepad">Notepad</label>
+      <button type="button" class="close" (click)="open.set(false)">Hide</button>
+    </div>
+    <textarea
+      id="gn-notepad"
+      #field
+      name="working"
+      rows="4"
+      placeholder="Reason it out, then show the answer and compare. This note will not be saved."
+      [ngModel]="text()"
+      (ngModelChange)="text.set($event)"
+    ></textarea>
+  </div>
+} @else {
+  <button type="button" class="open" (click)="start()">Work it out on a notepad</button>
+}

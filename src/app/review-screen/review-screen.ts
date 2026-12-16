@@ -1,14 +1,24 @@
-import { Component, computed, effect, inject, signal, viewChild } from "@angular/core";
+import {
+  Component,
+  computed,
+  effect,
+  inject,
+  linkedSignal,
+  signal,
+  viewChild,
+} from "@angular/core";
 import { Router, RouterLink } from "@angular/router";
 
 import { CardBody } from "../card-body/card-body";
 import { CardEditor } from "../card-editor/card-editor";
+import { Scratchpad } from "../scratchpad/scratchpad";
 
 import type { CardText, Grade, Standing } from "../../vault";
 import { cardStanding, daysBetween, tallyStandings } from "../../vault";
 import { ClockService } from "../services/clock.service";
 import { AttachmentService } from "../services/attachment.service";
 import { DeckService } from "../services/deck.service";
+import { NotepadService } from "../services/notepad.service";
 import { ReviewSessionService } from "../services/review-session.service";
 import { SoundService } from "../services/sound.service";
 
@@ -16,7 +26,7 @@ const GRADES: readonly Grade[] = ["difficult", "medium", "easy"];
 
 @Component({
   selector: "gn-review-screen",
-  imports: [RouterLink, CardBody, CardEditor],
+  imports: [RouterLink, CardBody, CardEditor, Scratchpad],
   templateUrl: "./review-screen.html",
   styleUrl: "./review-screen.scss",
 })
@@ -78,6 +88,16 @@ export class ReviewScreen {
   );
   protected readonly writeError = this.deck.writeError;
   protected readonly finished = computed(() => this.started() && this.current() === null);
+
+  /**
+   * The notepad's text, held here rather than in it so the working survives
+   * turning the card over, and cleared for each card: working belongs to the
+   * question it was for. Whether the pad is open is the user's standing choice
+   * instead, and lives in `NotepadService`.
+   */
+  private readonly cardId = computed(() => this.current()?.id);
+  protected readonly working = linkedSignal({ source: this.cardId, computation: () => "" });
+  protected readonly notepad = inject(NotepadService);
 
   /** Whether the correction box is open over the current card. */
   protected readonly editing = signal(false);

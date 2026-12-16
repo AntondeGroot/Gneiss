@@ -395,7 +395,13 @@ rest on. No real vault data lives in this repo — the prototype's `SEED` is inv
 - **Today** — due count as a tier-segmented ring, streak, Start review. Gear icon
   (top right) → Settings.
 - **Review** — question → Show answer → grade. Each grade button previews when the
-  card will next appear, computed live from the current `spread`.
+  card will next appear, computed live from the current `spread`. Under Show answer, an
+  opt-in **notepad** (`gn-scratchpad`) for reasoning a hard card out first; once the answer
+  is up, what was written sits read-only beside it for comparison. Never saved, never in the
+  vault, and its text is cleared for each card. Whether it stands open is the user's standing
+  choice (`NotepadService`, kept on the device like the theme), not reset per card: someone who
+  works every card out should not reopen it each time. Left open, it is shown but not focused —
+  only opening it puts the cursor in, so a phone keyboard is never raised unasked.
 - **Vault** — notes list with per-note tier buttons. Tap a note to open an editor
   showing raw markdown above and live-parsed cards below.
 - **Topics** — the deck as a tree of topic tags with due / new / total per row. Choosing a row

@@ -339,3 +339,37 @@ describe("ReviewScreen editing", () => {
     expect(html.textContent).toContain("Q1?");
   });
 });
+
+describe("ReviewScreen notepad", () => {
+  it("keeps what was worked out and shows it beside the answer", async () => {
+    const { fixture, html } = await started();
+
+    html.querySelector<HTMLButtonElement>("gn-scratchpad button.open")?.click();
+    fixture.detectChanges();
+    const pad = html.querySelector<HTMLTextAreaElement>("gn-scratchpad textarea");
+    if (!pad) throw new Error("the notepad did not open");
+    pad.value = "A1, I think";
+    pad.dispatchEvent(new Event("input"));
+    fixture.detectChanges();
+
+    html.querySelector<HTMLButtonElement>("button.primary")?.click();
+    fixture.detectChanges();
+
+    expect(html.querySelector(".working p")?.textContent).toBe("A1, I think");
+  });
+});
+
+describe("ReviewScreen notepad choice", () => {
+  it("stays open for the next card once opened", async () => {
+    const { fixture, html } = await started();
+
+    html.querySelector<HTMLButtonElement>("gn-scratchpad button.open")?.click();
+    fixture.detectChanges();
+    html.querySelector<HTMLButtonElement>("button.primary")?.click();
+    fixture.detectChanges();
+    [...html.querySelectorAll<HTMLButtonElement>("button.grade")][1]?.click();
+    fixture.detectChanges();
+
+    expect(html.querySelector("gn-scratchpad textarea")).not.toBeNull();
+  });
+});

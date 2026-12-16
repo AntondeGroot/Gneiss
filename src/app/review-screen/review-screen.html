@@ -78,6 +78,7 @@
       />
     } @else if (revealed()) {
       <gn-card-body class="back" [text]="card.back" />
+      <gn-scratchpad [text]="working()" [frozen]="true" />
       <div class="grades">
         <!-- Named `choice`, not `grade`: a loop variable called `grade` shadows the
              component's grade() method, and the call silently binds to the string. -->
@@ -96,6 +97,11 @@
       @if (canSkip()) {
         <button type="button" class="secondary wide" (click)="skip()">Skip for now</button>
       }
+      <gn-scratchpad
+        [(text)]="working"
+        [open]="notepad.open()"
+        (openChange)="notepad.setOpen($event)"
+      />
     }
   </section>
 }
