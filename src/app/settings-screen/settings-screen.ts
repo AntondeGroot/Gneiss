@@ -8,6 +8,8 @@ import { DeckService } from "../services/deck.service";
 import { today } from "../services/clock.service";
 import { ReminderService } from "../services/reminder.service";
 import { SoundService } from "../services/sound.service";
+import { THEMES, ThemeService } from "../services/theme.service";
+import type { Theme } from "../services/theme.service";
 
 /** The card the preview is computed against: an established one, graded Medium. */
 const SAMPLE_INTERVAL = 10;
@@ -35,9 +37,14 @@ export class SettingsScreen {
   private readonly deck = inject(DeckService);
   private readonly reminders = inject(ReminderService);
   private readonly sound = inject(SoundService);
+  private readonly themes = inject(ThemeService);
 
   /** Applied at once rather than on Save: it is this device's, not the vault's. */
   protected readonly volume = this.sound.volume;
+
+  /** Applied at once, like the volume, and for the same reason. */
+  protected readonly theme = this.themes.theme;
+  protected readonly themeChoices = THEMES;
 
   /** Edited locally, then committed on save — so a half-typed value never persists. */
   protected readonly draft = signal<GneissConfig>(this.deck.config());
@@ -133,6 +140,10 @@ export class SettingsScreen {
 
   protected setTopicTier(tag: string, tier: Tier | null): void {
     this.update("tiers", withTopicTier(this.draft().tiers, tag, tier));
+  }
+
+  protected setTheme(theme: Theme): void {
+    this.themes.setTheme(theme);
   }
 
   /** Plays the chime at the new level, so the slider is also how to hear it. */

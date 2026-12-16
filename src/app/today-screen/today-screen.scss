@@ -33,7 +33,7 @@
   color: $dim;
 
   &.earned {
-    color: $amber;
+    color: $amber-text;
   }
 }
 
@@ -61,7 +61,7 @@
 
   .topic {
     display: block;
-    color: $amber;
+    color: $amber-text;
     font-size: 0.72rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -125,11 +125,11 @@
     line-height: 1.5;
 
     &.good {
-      color: $teal;
+      color: $lavender-text;
     }
 
     &.behind {
-      color: $amber;
+      color: $amber-text;
     }
 
     strong {
@@ -165,7 +165,7 @@ circle {
   stroke: $amber;
 }
 .segment-standard {
-  stroke: $teal;
+  stroke: $lavender;
 }
 .segment-optional {
   stroke: $faint;
@@ -177,7 +177,7 @@ circle {
  * Two facts on one ring — how much matters, and how much is unfamiliar — so
  * they take separate channels. Colour stays the tier axis and texture carries
  * newness, which also means the distinction survives being seen by someone who
- * cannot separate amber from teal.
+ * cannot separate amber from lavender.
  */
 .segment-core-new {
   stroke: url("#hatch-core");
@@ -198,7 +198,7 @@ circle {
     stroke: $amber;
   }
   &.hatch-standard {
-    stroke: $teal;
+    stroke: $lavender;
   }
   &.hatch-optional {
     stroke: $faint;
@@ -221,7 +221,7 @@ circle {
 
 .left {
   margin: 0 0 0.8rem;
-  color: $amber;
+  color: $amber-text;
   font-size: 0.85rem;
 }
 
@@ -278,16 +278,23 @@ circle {
   }
 
   .tier-core {
-    color: $amber;
+    color: $amber-text;
   }
   .tier-standard {
-    color: $teal;
+    color: $lavender-text;
   }
   .tier-optional {
     color: $faint;
   }
 }
 
+/**
+ * Start review stays amber while every other primary action is ink.
+ *
+ * It is the one button the whole app exists for — the daily habit — so it takes
+ * the app's warm accent rather than the neutral "press this" of a form's Save.
+ * Dark type on the fill, since amber is too light to carry paper-coloured text.
+ */
 .primary {
   width: 100%;
   padding: 0.85rem;

@@ -401,7 +401,8 @@ rest on. No real vault data lives in this repo — the prototype's `SEED` is inv
 - **Topics** — the deck as a tree of topic tags with due / new / total per row. Choosing a row
   offers a review of that topic, and practice ahead when it has cards not yet due. See
   *Choosing a topic*.
-- **Settings** — reminder + time, new-cards-per-session portion, core emphasis slider with
+- **Settings** — reminder + time, a light/dark theme (kept on the device, like the volume, not in
+  the vault — see `ThemeService` and `$themes` in `_tokens.scss`), new-cards-per-session portion, core emphasis slider with
   a live preview of resulting intervals, and the tag→tier table: a row per topic tag
   found in the vault, each offering **Inherit / Core / Standard / Optional**. Inherit is
   a fourth state, not a synonym for `standard` — clearing a row lets a subtopic fall back

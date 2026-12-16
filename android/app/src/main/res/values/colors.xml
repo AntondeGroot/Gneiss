@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!--
-      The app's ground, matching $base in the web app, the launcher icon's
-      background and the theme-color meta. The system splash is the first thing
-      shown on a cold start, so anything else here is a flash of the wrong colour
-      before Gneiss has even drawn.
+      The logo's own black, matching the launcher icon's background — deliberately
+      not $base. The app is light paper, but the splash is the logo's moment, and
+      it stays on the black it was drawn on. The cut from black to paper when the
+      webview takes over is intended, not a flash to be fixed.
     -->
     <color name="splash_background">#07050c</color>
 </resources>

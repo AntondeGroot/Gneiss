@@ -5,12 +5,31 @@
     <title>Gneiss</title>
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#07050c" />
+    <meta name="theme-color" content="#fbf6ec" />
     <link rel="icon" type="image/png" href="gneiss-logo.png" />
+    <!-- Painted before Angular boots, so there is no flash of the other theme on
+         launch. The script reads the same key ThemeService writes, and the two
+         colours must match `base` in $themes (_tokens.scss). A rule here rather
+         than an inline style on <body>: an inline style would outrank the
+         stylesheet and pin the body to one theme for good. -->
+    <script>
+      try {
+        if (localStorage.getItem("gneiss.theme") === "dark") {
+          document.documentElement.dataset.theme = "dark";
+          document.querySelector('meta[name="theme-color"]').content = "#07050c";
+        }
+      } catch {}
+    </script>
+    <style>
+      html {
+        background: #fbf6ec;
+      }
+      html[data-theme="dark"] {
+        background: #07050c;
+      }
+    </style>
   </head>
-  <!-- Painted before Angular boots, so there is no flash of a different colour on
-       launch. Must match $base in styles.scss and the theme-color above. -->
-  <body style="background: #07050c">
+  <body>
     <gn-root></gn-root>
   </body>
 </html>
