@@ -3,6 +3,7 @@ import { toSignal } from "@angular/core/rxjs-interop";
 import { NavigationEnd, Router, RouterOutlet } from "@angular/router";
 import { filter, map } from "rxjs";
 
+import { ThemeService } from "./services/theme.service";
 import { VaultRefreshService } from "./services/vault-refresh.service";
 import { TabBar } from "./tab-bar/tab-bar";
 
@@ -38,5 +39,8 @@ export class App {
     // Injecting it is what starts it: the service reads the remembered vault
     // now, and keeps re-reading it as the app is used.
     inject(VaultRefreshService);
+    // Here rather than on the Settings screen, where it is changed: the theme
+    // has to be on <html> whichever tab the app opens on.
+    inject(ThemeService);
   }
 }

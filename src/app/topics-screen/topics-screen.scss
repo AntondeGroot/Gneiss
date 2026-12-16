@@ -36,7 +36,7 @@ h1 {
 .link {
   display: inline-block;
   margin-top: 0.8rem;
-  color: $amber;
+  color: $amber-text;
   font-size: 0.85rem;
 }
 
@@ -136,8 +136,8 @@ button {
   }
 
   &.exam {
-    border: 1px solid $teal;
-    color: $teal;
+    border: 1px solid $lavender;
+    color: $lavender-text;
   }
 }
 
@@ -148,7 +148,7 @@ button {
   text-align: right;
 
   &.lit {
-    color: $amber;
+    color: $amber-text;
     font-weight: 600;
   }
 
@@ -173,8 +173,8 @@ button {
 
 .primary {
   border: none;
-  background: $amber;
-  color: $ink;
+  background: $action;
+  color: $on-action;
 }
 
 .secondary {

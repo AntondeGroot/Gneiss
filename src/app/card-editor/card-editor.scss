@@ -63,9 +63,9 @@
   }
 
   .primary {
-    background: $amber;
-    border-color: $amber;
-    color: $ink;
+    background: $action;
+    border-color: $action;
+    color: $on-action;
     font-weight: 600;
   }
 
@@ -115,7 +115,7 @@
 
   .open {
     flex: none;
-    color: $amber;
+    color: $amber-text;
     text-decoration: none;
   }
 }
@@ -135,7 +135,7 @@
   align-items: center;
   justify-content: center;
   padding: 1.25rem;
-  background: rgb(7 5 12 / 72%);
+  background: $scrim;
 }
 
 .ask {
@@ -145,7 +145,7 @@
   border-radius: 0.9rem;
   background: $panel;
   padding: 1.1rem 1.15rem 0.95rem;
-  box-shadow: 0 1.2rem 2.5rem rgb(0 0 0 / 45%);
+  box-shadow: 0 1.2rem 2.5rem $shadow;
 
   h2 {
     margin: 0 0 0.4rem;

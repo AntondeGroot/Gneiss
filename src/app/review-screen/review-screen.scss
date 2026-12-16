@@ -1,6 +1,6 @@
 @use "styles" as *;
 
-// Palette inherited from the prototype: charcoal panels, safelight amber.
+// Palette: warm paper, amber accents, an ink primary action — see _tokens.scss.
 
 // The glyph buttons' side padding, and the amount the last of them is pulled
 // back by so its glyph meets the card edge. One number, so they cannot drift.
@@ -31,7 +31,7 @@ h1 {
   margin: 0.2rem 0;
   font-family: Fraunces, Georgia, serif;
   font-size: 2.6rem;
-  color: $amber;
+  color: $amber-text;
 }
 
 .sub {
@@ -104,9 +104,9 @@ button {
 }
 
 .primary {
-  background: $amber;
-  border-color: $amber;
-  color: $ink;
+  background: $action;
+  border-color: $action;
+  color: $on-action;
   font-weight: 600;
   padding: 0.7rem 1.4rem;
 }
@@ -184,10 +184,10 @@ button {
   padding: 0.08rem 0.45rem;
 
   &.tier-core {
-    color: $amber;
+    color: $amber-text;
   }
   &.tier-standard {
-    color: $teal;
+    color: $lavender-text;
   }
   &.tier-optional {
     color: $faint;
@@ -209,7 +209,7 @@ button {
   white-space: nowrap;
 
   &.odd {
-    color: $amber;
+    color: $amber-text;
     font-weight: 600;
   }
 }
@@ -228,7 +228,7 @@ button {
   // Lit while the editor is open, so the ✎ reads as a thing that is currently
   // on rather than a thing to press again.
   &.on {
-    color: $amber;
+    color: $amber-text;
   }
 
   &:hover {
@@ -307,18 +307,18 @@ button {
 
   &.grade-difficult {
     color: $red;
-    border-color: rgb(201 104 90 / 45%);
+    border-color: color-mix(in srgb, $red 45%, transparent);
   }
   &.grade-medium {
-    color: $amber;
-    border-color: rgb(229 160 69 / 45%);
+    color: $amber-text;
+    border-color: color-mix(in srgb, $amber 55%, transparent);
   }
   &.grade-easy {
     color: $green;
-    border-color: rgb(143 174 126 / 45%);
+    border-color: color-mix(in srgb, $green 45%, transparent);
   }
 }
 
 .warn {
-  color: #c9685a;
+  color: $red;
 }

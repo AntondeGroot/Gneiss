@@ -109,7 +109,7 @@ button {
 }
 
 // The chosen answer carries it three ways — fill, ink and weight — so it does
-// not rely on telling two dark greys apart.
+// not rely on telling two pale surfaces apart.
 .choices .picked {
   border-color: $amber;
   background: $amber;
@@ -124,9 +124,9 @@ button {
 }
 
 .actions .primary {
-  background: $amber;
-  border-color: $amber;
-  color: $ink;
+  background: $action;
+  border-color: $action;
+  color: $on-action;
   font-weight: 600;
 }
 

@@ -8,7 +8,7 @@
   align-items: center;
   justify-content: center;
   padding: 1.25rem;
-  background: rgb(7 5 12 / 72%);
+  background: $scrim;
 }
 
 .panel {
@@ -23,7 +23,7 @@
   border-radius: 0.9rem;
   background: $panel;
   padding: 1.1rem 1.15rem 0.95rem;
-  box-shadow: 0 1.2rem 2.5rem rgb(0 0 0 / 45%);
+  box-shadow: 0 1.2rem 2.5rem $shadow;
   color: $text;
   font-family: "Hanken Grotesk", "Avenir Next", system-ui, sans-serif;
   text-align: left;
@@ -154,8 +154,8 @@ button {
 
   &.primary {
     border-color: transparent;
-    background: $amber;
-    color: $ink;
+    background: $action;
+    color: $on-action;
     font-weight: 600;
   }
 }

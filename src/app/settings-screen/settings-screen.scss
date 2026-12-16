@@ -143,10 +143,10 @@ input[name="cramScope"] {
   }
 
   .tier-core .days {
-    color: $amber;
+    color: $amber-text;
   }
   .tier-standard .days {
-    color: $teal;
+    color: $lavender-text;
   }
   .tier-optional .days {
     color: $faint;
@@ -161,7 +161,7 @@ input[name="cramScope"] {
     display: block;
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 0.78rem;
-    color: $teal;
+    color: $lavender-text;
     word-break: break-all;
   }
 }
@@ -185,8 +185,19 @@ input[name="cramScope"] {
 
     &.on {
       border-color: $amber;
-      background: rgb(229 160 69 / 15%);
+      background: color-mix(in srgb, $amber 18%, transparent);
       color: $text;
+    }
+  }
+
+  // The theme: two choices, and larger than a tier row's, since it is the only
+  // control in its group.
+  &.two {
+    grid-template-columns: repeat(2, 1fr);
+
+    button {
+      padding: 0.6rem;
+      font-size: 0.85rem;
     }
   }
 }
@@ -203,8 +214,8 @@ input[name="cramScope"] {
   padding: 0.8rem;
   border: none;
   border-radius: 0.7rem;
-  background: $amber;
-  color: $ink;
+  background: $action;
+  color: $on-action;
   font: inherit;
   font-weight: 600;
   cursor: pointer;

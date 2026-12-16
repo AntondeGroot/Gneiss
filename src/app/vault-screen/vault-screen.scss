@@ -1,6 +1,6 @@
 @use "styles" as *;
 
-// Palette inherited from the prototype: charcoal panels, safelight amber.
+// Palette: warm paper, amber accents, an ink primary action — see _tokens.scss.
 
 :host {
   display: block;
@@ -66,9 +66,9 @@ button {
   cursor: pointer;
 
   &.primary {
-    background: $amber;
-    border-color: $amber;
-    color: $ink;
+    background: $action;
+    border-color: $action;
+    color: $on-action;
     font-weight: 600;
   }
 
@@ -119,8 +119,8 @@ button {
     flex: none;
     border: none;
     border-radius: 0.55rem;
-    background: $amber;
-    color: $ink;
+    background: $action;
+    color: $on-action;
     font: inherit;
     font-size: 0.85rem;
     font-weight: 600;
@@ -169,23 +169,23 @@ button {
 
     &.on {
       color: $text;
-      background: rgb(237 230 220 / 12%);
+      background: color-mix(in srgb, $text 10%, transparent);
     }
   }
 
   &.tier-core {
-    color: $amber;
+    color: $amber-text;
 
     &.on {
-      background: rgb(229 160 69 / 15%);
+      background: color-mix(in srgb, $amber 18%, transparent);
     }
   }
 
   &.tier-standard {
-    color: $teal;
+    color: $lavender-text;
 
     &.on {
-      background: rgb(127 168 160 / 15%);
+      background: color-mix(in srgb, $lavender 15%, transparent);
     }
   }
 
@@ -195,7 +195,7 @@ button {
     color: $dim;
 
     &.on {
-      background: rgb(154 144 135 / 15%);
+      background: color-mix(in srgb, $dim 14%, transparent);
     }
   }
 }
@@ -283,10 +283,10 @@ button {
   font-size: 0.7rem;
 
   &.tier-core {
-    color: $amber;
+    color: $amber-text;
   }
   &.tier-standard {
-    color: $teal;
+    color: $lavender-text;
   }
   &.tier-optional {
     color: $faint;
@@ -334,17 +334,17 @@ button {
 
 .review-link {
   margin-left: 0.6rem;
-  color: #e5a045;
+  color: $amber-text;
 }
 
 .source {
   margin: 0.9rem 0 0;
-  color: #6e665e;
+  color: $faint;
   font-size: 0.76rem;
 }
 
 .readonly {
-  color: #c9685a;
+  color: $red;
 }
 
 // A conflicted copy is the one vault problem that silently changes what gets

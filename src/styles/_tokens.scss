@@ -12,40 +12,126 @@
  * Use it with `@use "tokens" as *;` — `src/styles` is on the Sass include path
  * (see `stylePreprocessorOptions` in angular.json), so the path is the same from
  * any depth.
+ *
+ * ## Two themes, one set of names
+ *
+ * Each `$token` is a CSS custom property, not a colour: `$amber` compiles to
+ * `var(--gn-amber)`. The colours themselves live in `$themes` below, and
+ * global.scss writes one block of properties per theme, switched by
+ * `data-theme` on <html> (see ThemeService). So a component never knows which
+ * theme it is in, and a stylesheet written against these names works in both.
+ *
+ * The cost: a token cannot go through a Sass colour function, which needs a real
+ * colour at compile time. Tint with `color-mix(in srgb, $amber 18%, transparent)`
+ * instead — it runs in the browser, so it follows the theme too.
+ *
+ * This file emits no CSS itself, since every component `@use`s it; the property
+ * blocks are written once, in global.scss.
  */
 
-// ——— Surfaces, darkest first ———
+/// The colours behind every token, per theme. Every theme must name every key —
+/// a missing one is a token that silently resolves to nothing in that theme.
+$themes: (
+  // Warm paper, amber for core and progress, lavender from the logo, and an
+  // ink primary action.
+  light: (
+    base: #fbf6ec,
+    panel: #fffdf8,
+    panel2: #f2ebe2,
+    line: #e6dccd,
+    text: #2b2219,
+    dim: #6f6254,
+    faint: #857766,
+    ink: #2b2219,
+    action: #2b2219,
+    on-action: #fbf6ec,
+    amber: #e39a3b,
+    amber-text: #a0591a,
+    lavender: #8b78d0,
+    lavender-text: #5e48b0,
+    red: #b04a32,
+    green: #4d7a3c,
+    scrim: rgb(43 34 25 / 40%),
+    shadow: rgb(43 34 25 / 18%),
+  ),
+  // The original look: the logo's near-black, charcoal panels, safelight amber.
+  // On a dark ground the accents are light enough to be their own text shade,
+  // and the primary action is the amber fill it always was.
+  dark: (
+    base: #07050c,
+    panel: #1c1916,
+    panel2: #221e1a,
+    line: #2c2722,
+    text: #ede6dc,
+    dim: #9a9087,
+    faint: #6e665e,
+    ink: #131110,
+    action: #e5a045,
+    on-action: #131110,
+    amber: #e5a045,
+    amber-text: #e5a045,
+    lavender: #9d8ce0,
+    lavender-text: #b3a6ee,
+    red: #c8674f,
+    green: #8fae7e,
+    scrim: rgb(7 5 12 / 72%),
+    shadow: rgb(0 0 0 / 45%),
+  ),
+);
 
-/// The app's ground, sampled from the logo's own background. Also the splash,
-/// the body and the theme-color meta — see the note in styles.scss.
-$base: #07050c;
+// ——— Surfaces ———
+
+/// The app's ground. Also painted inline in index.html, before any stylesheet
+/// loads — keep the two in step. Not the Android splash, which stays black.
+$base: var(--gn-base);
 /// Raised surfaces: cards, the tab bar, grouped settings.
-$panel: #1c1916;
+$panel: var(--gn-panel);
 /// Inset surfaces: inputs, wells, the segment behind a filled bar.
-$panel2: #221e1a;
+$panel2: var(--gn-panel2);
 /// Hairline borders and dividers.
-$line: #2c2722;
+$line: var(--gn-line);
 
 // ——— Type ———
 
-$text: #ede6dc;
+$text: var(--gn-text);
 /// Secondary copy: hints, captions, inactive navigation.
-$dim: #9a9087;
+$dim: var(--gn-dim);
 /// Tertiary copy: units, metadata, anything that must recede.
-$faint: #6e665e;
-/// Dark type on a light fill — an amber button's own label.
-$ink: #131110;
+$faint: var(--gn-faint);
+/// Dark type on an amber fill — the label on a chip, a badge or the Start
+/// review button. Dark in both themes, because the fill is light in both.
+$ink: var(--gn-ink);
+
+// ——— Actions ———
+
+/// The primary action. Ink with paper type in the light theme: there the amber
+/// fill washed out, and a dark button is the one thing on the screen that reads
+/// as "press this". Amber in the dark theme, where it never did. Start review is
+/// amber in both: see today-screen.scss.
+$action: var(--gn-action);
+$on-action: var(--gn-on-action);
 
 // ——— Accents ———
+//
+// Each accent comes as a fill and, where it is also used as type, a `-text`
+// shade. On paper the fills are too light to pass 4.5:1 as text and a readable
+// shade is too heavy for a ring segment, so the two jobs need two values. On
+// the dark ground they happen to coincide.
 
-/// The one accent: core tier, the primary action, an active tab.
-$amber: #e5a045;
-/// The standard tier, and a pace that is on track.
-$teal: #7fa8a0;
+/// The core tier, progress, the active tab — Gneiss's one warm accent.
+$amber: var(--gn-amber);
+$amber-text: var(--gn-amber-text);
+/// The standard tier, and a pace that is on track. Lavender, from the logo.
+$lavender: var(--gn-lavender);
+$lavender-text: var(--gn-lavender-text);
 /// Destructive actions, and the Difficult grade.
-///
-/// These were #c8674f and #c9685a in separate files — a difference of a few
-/// values per channel that nothing could see, and nobody chose. One red now.
-$red: #c8674f;
+$red: var(--gn-red);
 /// The Easy grade.
-$green: #8fae7e;
+$green: var(--gn-green);
+
+// ——— Depth ———
+
+/// Behind a dialog: dims the screen without hiding what the dialog is about.
+$scrim: var(--gn-scrim);
+/// Under a dialog.
+$shadow: var(--gn-shadow);

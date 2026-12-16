@@ -141,6 +141,25 @@
 </section>
 
 <section class="group">
+  <h2>Appearance</h2>
+  <div class="choices two" role="group" aria-label="Theme">
+    @for (choice of themeChoices; track choice) {
+      <button
+        type="button"
+        [class.on]="theme() === choice"
+        [attr.aria-pressed]="theme() === choice"
+        (click)="setTheme(choice)"
+      >
+        {{ choice }}
+      </button>
+    }
+  </div>
+  <p class="hint small">
+    Kept on this device, like the volume, so the phone and laptop can differ.
+  </p>
+</section>
+
+<section class="group">
   <h2>Sound</h2>
   <p class="hint">
     A chime for a recalled card and a fanfare for a finished session. All the way down is off.
