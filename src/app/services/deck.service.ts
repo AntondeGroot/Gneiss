@@ -52,6 +52,9 @@ import type { DeckCard } from "./deck-card";
 // the service that serves them, rather than following it to a second file.
 export type { DeckCard } from "./deck-card";
 
+/** What the finished day is queued under: the config is not a note, but is written like one. */
+const CONFIG = ".gneiss/config.md";
+
 /**
  * Holds the deck for the session: reads the vault once, flattens it into cards,
  * and applies grades.
@@ -503,7 +506,10 @@ export class DeckService {
   async completeSession(): Promise<void> {
     if (this.sessionDoneToday()) return;
 
-    await this.saveConfig({ ...this.config(), lastSessionOn: this.clock.today() });
+    // Started before it is queued, so the day counts as done at once; queued so
+    // the write is known to be in flight until it has landed.
+    const saved = this.saveConfig({ ...this.config(), lastSessionOn: this.clock.today() });
+    await this.writer.write(CONFIG, () => saved);
     this.syncReminders();
   }
 

@@ -537,6 +537,30 @@ decided *when scheduling*, while the answer is known:
 Scheduling is fire-and-forget: a reminder that cannot be set — permission declined, system
 notifications off — must never stop a review.
 
+### The launcher icon is cracked until the day is done (DECIDED)
+
+The stone on the home screen is **cracked until a session is finished today**, then whole. It
+is the backup reminder's question again, so it takes the same answer: `lastSessionOn`, not one
+graded card. A day with nothing due is whole as well — there is nothing left to do, and a crack
+nobody can mend is not a nudge. Android only.
+
+Android cannot redraw an icon, only choose between launcher entries, so there are two
+`activity-alias`es (`CrackedIcon`, `WholeIcon`) and `AppIcon.kt` enables one:
+
+- **The app reports the *day* it was done, not a yes or no** (`AppIconService` → `doneOn`).
+  Native code compares it with the date, so the icon cracks again overnight without the app
+  being opened. An alarm just after midnight does that, without waking the phone for it.
+- **The swap happens the moment the app is left**, or as soon after as the vault has been
+  written. Disabling the alias a task was started from can close that task, which must not
+  happen mid-review, mid-write, or with the folder picker or Obsidian open on top. So the app
+  reports `saving` (`NoteWriter.busy`) rather than native code allowing a fixed few seconds for
+  it: people leave to *look* at the icon and come straight back, and a delay is never up.
+- **`MainActivity` carries `INFO`, not `LAUNCHER`**, so reminder taps never target an alias
+  that has since been disabled.
+
+The cracked artwork is derived from the whole one by `scripts/cracked-icon.py`; rerun it when
+the icon changes.
+
 ### A cached slice starts the session (DECIDED)
 
 Streaming made a large vault *look* like it was working, but the first card still waited on

@@ -1,4 +1,4 @@
-import { Injectable, signal } from "@angular/core";
+import { Injectable, computed, signal } from "@angular/core";
 
 /**
  * Every write into the vault, one at a time per note.
@@ -27,6 +27,9 @@ export class NoteWriter {
    * twice and stays busy until both have finished.
    */
   private readonly inFlight = signal<readonly string[]>([]);
+
+  /** Whether anything at all is queued or running, for any note. */
+  readonly busy = computed(() => this.inFlight().length > 0);
 
   /** Set when a write failed, so the UI can say so rather than lie. */
   readonly error = signal<string | null>(null);

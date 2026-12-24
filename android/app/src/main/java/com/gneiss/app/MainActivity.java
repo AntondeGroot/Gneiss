@@ -10,6 +10,7 @@ public class MainActivity extends BridgeActivity {
         // Registered before super, which is when the bridge builds its plugin
         // registry — afterwards is too late and the call fails at runtime.
         registerPlugin(VaultAccessPlugin.class);
+        registerPlugin(AppIconPlugin.class);
         super.onCreate(savedInstanceState);
     }
 }

@@ -53,6 +53,23 @@ jobs:
       - name: Build app
         run: npm run build
 
+      # 21 and not newer: Gradle 8.14 cannot read the class files of later JDKs.
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+
+      # The Kotlin half, which nothing above compiles. Syncing comes first because
+      # Gradle needs the Cordova plugin project it generates, which is not committed,
+      # and it copies the build made above. In this job rather than its own, so it
+      # is covered by the required check and holds back a deploy.
+      - name: Test Android
+        run: |
+          npx cap sync android
+          cd android
+          ./gradlew :app:testDebugUnitTest
+
       # Kept building so the prototype cannot silently rot while it is still the
       # design reference.
       - name: Build prototype
