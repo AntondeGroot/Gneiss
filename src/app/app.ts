@@ -3,6 +3,7 @@ import { toSignal } from "@angular/core/rxjs-interop";
 import { NavigationEnd, Router, RouterOutlet } from "@angular/router";
 import { filter, map } from "rxjs";
 
+import { AppIconService } from "./services/app-icon.service";
 import { ThemeService } from "./services/theme.service";
 import { VaultRefreshService } from "./services/vault-refresh.service";
 import { TabBar } from "./tab-bar/tab-bar";
@@ -42,5 +43,7 @@ export class App {
     // Here rather than on the Settings screen, where it is changed: the theme
     // has to be on <html> whichever tab the app opens on.
     inject(ThemeService);
+    // Likewise only started: it watches the deck for the day's session being done.
+    inject(AppIconService);
   }
 }

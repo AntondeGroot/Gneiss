@@ -17,12 +17,59 @@
             android:launchMode="singleTask"
             android:exported="true">
 
+            <!-- INFO, not LAUNCHER: the icon belongs to the two aliases below. This is
+                 what getLaunchIntentForPackage tries first, so a reminder restored
+                 after a reboot opens the activity itself rather than whichever
+                 alias was on at the time, and still works once they swap. -->
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.INFO" />
+            </intent-filter>
+
+        </activity>
+
+        <!-- The launcher icon, cracked until the day's session is finished. Exactly
+             one is enabled at a time; AppIcon.kt swaps them. -->
+        <activity-alias
+            android:name=".CrackedIcon"
+            android:targetActivity=".MainActivity"
+            android:enabled="true"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_cracked"
+            android:roundIcon="@mipmap/ic_launcher_cracked_round"
+            android:label="@string/title_activity_main">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+        </activity-alias>
 
-        </activity>
+        <activity-alias
+            android:name=".WholeIcon"
+            android:targetActivity=".MainActivity"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher"
+            android:roundIcon="@mipmap/ic_launcher_round"
+            android:label="@string/title_activity_main">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <!-- Cracks the icon again at midnight. Alarms do not survive a reboot or an
+             update, and a changed clock moves midnight, so each sets it up anew. -->
+        <receiver
+            android:name=".AppIconReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+        </receiver>
 
         <provider
             android:name="androidx.core.content.FileProvider"
@@ -38,4 +85,5 @@
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 </manifest>
